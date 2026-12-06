@@ -95,7 +95,7 @@ MulleCivetWeb add the following principal classes:
 
 ## Add
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleCivetWeb to your project:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleCivetWeb to your project:
 
 ``` sh
 mulle-sde add github:MulleWeb/MulleCivetWeb
@@ -105,7 +105,7 @@ mulle-sde add github:MulleWeb/MulleCivetWeb
 
 ### Install with mulle-sde
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleCivetWeb and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleCivetWeb and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \

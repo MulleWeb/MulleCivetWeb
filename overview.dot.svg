@@ -19,7 +19,7 @@
 <g id="node2" class="node">
 <title>civetweb</title>
 <g id="a_node2"><a xlink:href="https://github.com/MulleWeb/civetweb" xlink:title="civetweb">
-<polygon fill="lightgrey" stroke="black" points="79.75,-36 0,-36 0,0 79.75,0 79.75,-36"/>
+<polygon fill="yellow" stroke="black" points="79.75,-36 0,-36 0,0 79.75,0 79.75,-36"/>
 <text xml:space="preserve" text-anchor="middle" x="39.88" y="-13.32" font-family="Times,serif" font-size="14.00">civetweb</text>
 </a>
 </g>
