@@ -8,7 +8,7 @@
       name="MulleCivetWeb";
       user="MulleWeb";
       repo="MulleCivetWeb";
-      version="0.17.19";
+      version="0.17.20";
       homepage="https://github.com/MulleWeb/MulleCivetWeb";
       license="BSD-3-Clause";
    };

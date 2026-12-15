@@ -1,3 +1,16 @@
+### 0.17.20
+
+feature: bundle civetweb C library sources and headers
+
+* `civetweb.h` is now exposed by the library and pulled in through ``_MulleCivetWeb-provide.h``
+* the civetweb C sources are compiled as part of the library
+
+
+
+
+
+* Point the "Add" and "Install with mulle-sde" links to https://mulle-sde.github.io/
+
 ### 0.17.19
 
 

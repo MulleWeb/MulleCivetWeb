@@ -69,7 +69,7 @@ All signatures below are copied verbatim from the public headers in `src/`.
 ### 3.1. `MulleCivetWeb.h` — version numbers
 
 ```c
-#define MULLE_CIVET_WEB_VERSION  ((0UL << 20) | (17 << 8) | 19)
+#define MULLE_CIVET_WEB_VERSION  ((0UL << 20) | (17 << 8) | 20)
 
 static inline unsigned int   MulleCivetWeb_get_version_major( void)
 static inline unsigned int   MulleCivetWeb_get_version_minor( void)
@@ -77,7 +77,7 @@ static inline unsigned int   MulleCivetWeb_get_version_patch( void)
 extern uint32_t   MulleCivetWeb_get_version( void);
 ```
 
-- Version is packed `(major << 20) | (minor << 8) | patch`, currently 0.17.19.
+- Version is packed `(major << 20) | (minor << 8) | patch`, currently 0.17.20.
 - `MulleCivetWeb_get_version()` is the runtime callable counterpart of the
   macro; the `_major/_minor/_patch` accessors unpack it.
 - This header also `#import`s every other public header, so
