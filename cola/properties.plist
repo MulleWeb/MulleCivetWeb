@@ -8,7 +8,6 @@
       name="MulleCivetWeb";
       user="MulleWeb";
       repo="MulleCivetWeb";
-      version="0.17.20";
       homepage="https://github.com/MulleWeb/MulleCivetWeb";
       license="BSD-3-Clause";
    };
@@ -34,7 +33,6 @@
    embedded =
    (
       {
-         description="![CivetWeb](/resources/civetweb_64x64.png \"CivetWeb\") CivetWeb";
          domain="github";
          name="src/civetweb";
          repo="civetweb";
