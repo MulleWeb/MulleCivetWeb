@@ -47,13 +47,12 @@
 
 //
 // Private stream subclass used by MulleCivetWebResponse. A buffered output
-// stream flushes remaining bytes in -finalize. Since -finalize can run
-// during autorelease pool drain, and our sink (MulleCivetWebResponse)
-// raises "remote client shut down ?" when the peer has disconnected, an
-// uncaught exception there would abort() the process. This subclass
-// swallows that exception: a dead client during teardown is a normal,
-// unrecoverable condition, not a programming error. We keep this policy
-// local to the web layer instead of the generic MulleObjCBufferedOutputStream.
+// stream flushes remaining bytes in -finalize. That flush can run during
+// autorelease pool drain, outside the request handler, in a civetweb worker
+// thread where an uncaught exception would abort() the process. The sink no
+// longer raises for a dead client (see -mulleWriteBytes:length:), but the flush
+// stays guarded so that any other failure during teardown remains local to the
+// web layer instead of the generic MulleObjCBufferedOutputStream.
 //
 @interface MulleCivetWebResponseStream : MulleObjCBufferedOutputStream
 @end
@@ -412,10 +411,13 @@ static void   appendHTTPHeaderToDataUsingEncoding( NSMutableData *data,
 
 
 //
-// When the remote client disconnects mid-response, mg_send_chunk fails.
-// We NULL _connection so that subsequent writes (e.g. from MulleObjCBuffered-
-// OutputStream's -finalize -> -flush during @autoreleasepool drain) silently
-// return instead of raising an uncaught exception that would abort().
+// When the remote client disconnects mid-response, mg_send_chunk fails. A dead
+// client is a normal, unrecoverable condition, not a programming error, so this
+// never raises. MulleObjCBufferedOutputStream -finalize flushes through here,
+// once guarded by MulleCivetWebResponseStream and once more by the base class;
+// an exception escaping the unguarded second flush aborts the whole process,
+// because it is raised in a civetweb worker thread. Instead we NULL _connection,
+// so this write and every later one silently fail.
 //
 - (void) mulleWriteBytes:(void *) bytes
                   length:(NSUInteger) length
@@ -425,11 +427,7 @@ static void   appendHTTPHeaderToDataUsingEncoding( NSMutableData *data,
 
    if( ! [self sendChunkedContentBytes:bytes
                                 length:length])
-   {
       _connection = NULL;
-      [NSException raise:NSInternalInconsistencyException
-                  format:@"remote client shut down ?"];
-   }
 }
 
 @end

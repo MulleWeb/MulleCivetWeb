@@ -1,3 +1,15 @@
+### 0.17.21
+
+
+fix: don't abort the server when a client disconnects mid-response
+
+* `-mulleWriteBytes:length:` raised `NSInternalInconsistencyException`
+  ("remote client shut down ?") after NULLing the connection. That write can run
+  from `-finalize` during autorelease pool drain, inside a civetweb worker
+  thread, where nothing catches it: the process aborted instead of the write
+  quietly failing. The connection is now just NULLed, so the failed write and
+  all later ones are silent no-ops.
+
 ### 0.17.20
 
 

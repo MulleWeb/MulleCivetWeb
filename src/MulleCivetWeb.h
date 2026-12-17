@@ -42,7 +42,7 @@
  *
  *  version:  major, minor, patch
  */
-#define MULLE_CIVET_WEB_VERSION  ((0UL << 20) | (17 << 8) | 20)
+#define MULLE_CIVET_WEB_VERSION  ((0UL << 20) | (17 << 8) | 21)
 
 
 static inline unsigned int   MulleCivetWeb_get_version_major( void)
